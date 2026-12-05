@@ -1,24 +1,24 @@
 {% set name = "linkedin-api" %}
-{% set version = "2.3.1" %}
-{% set python_min = "3.10" %}
+{% set version = "2.4.0" %}
+{% set python_min = "3.12" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/linkedin_api-{{ version }}.tar.gz
-  sha256: 07ab020440a049e48e6c55d6b61fbab049480225ec8a82f14e5c077ae7ecc984
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/linkedin_api-{{ version }}.tar.gz
+  sha256: 6198d4b48ea7fd4820e6f8ae42b240bb76cc1bce5d110a26684f65022f49c4fa
 
 build:
-  number: 1
+  number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
     - pip
-    - poetry
+    - hatchling
     - python {{ python_min }}
   run:
     - python >={{ python_min }}
